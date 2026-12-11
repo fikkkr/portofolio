@@ -10,56 +10,61 @@ useHead({
   ],
 })
 
-// ============ PROYEK ============
-// Mengambil dari content/proyek/*.md (kalau @nuxt/content sudah terpasang).
-// Kalau belum ada file .md-nya, ganti pakai array statis di bawah.
-const { data: projects } = await useAsyncData('home-projects', () =>
-  queryContent('proyek').sort({ order: 1 }).find()
-)
-
-// Fallback (kalau belum pakai @nuxt/content, uncomment dan hapus useAsyncData di atas)
-// const projects = ref([
-//   {
-//     _path: '/proyek/komunitas',
-//     title: 'KOMUNITAS — LKS Nasional 2026',
-//     description: 'The system I built for LKS Nasional 2026 — shipped fast, fully TypeScript, Supabase as backend.',
-//     stack: ['Bun', 'Hono', 'TypeScript', 'Supabase'],
-//     demo: '#', repo: '#',
-//   },
-//   // ...
-// ])
-
-// ============ SKILL ============
 const dailySkills = [
-  'TypeScript', 'JavaScript', 'PHP', 'Laravel', 'Next.js',
-  'React', 'Tailwind CSS', 'Git & GitHub', 'HTML/CSS',
+  'TypeScript', 'JavaScript', 'PHP', 'Laravel',
+  'Tailwind CSS', 'Git & GitHub', 'HTML/CSS', 'Figma',
 ]
-const inProgressSkills = ['Nuxt', 'Vue', 'Bun', 'Hono', 'Supabase', 'Figma']
+const inProgressSkills = [
+  'Next.js', 'React', 'Nuxt', 'Vue', 'Bun', 'Hono', 'Supabase',
+]
 const touchedSkills = ['Docker (dasar)', 'Node.js backend', 'Python (dasar)']
+const BLOG = 'https://blog-fikkkr.vercel.app'
 
-// ============ PRESTASI ============
-const achievements = [
+const items = [
   {
-    title: 'LKS Nasional 2026',
-    position: '[POSITION / RESULT]',
-    description: 'Built KOMUNITAS — Bun, Hono, TypeScript, Supabase system.',
-    year: '2026',
+    title: 'KOMUNITAS',
+    achievement: 'LKS Nasional 2026 — [POSITION / RESULT]',
+    description:
+      'The system I built for LKS Nasional 2026 — shipped fast, fully TypeScript, with Supabase as the backend.',
+    stack: ['Bun', 'Hono', 'TypeScript', 'Supabase'],
+    blog: `${BLOG}/komunitas-lks-2026`, 
+    repo: '[REPO URL]',
   },
   {
-    title: 'Open Source — Auto CRUD v0.1.0-alpha',
-    position: 'Merged PR into davingm/laravel',
-    description: '+6,283 lines. Auto CRUD generator.',
-    year: '2025',
+    title: 'Laravel Auto CRUD',
+    achievement: 'Open Source — PR merged into davingm/laravel · +6,283 lines',
+    description:
+      'An Auto CRUD generator for a Laravel devtools package that scaffolds from the database schema.',
+    stack: ['Laravel', 'PHP', 'Artisan Console'],
+    blog: `${BLOG}/laravel-auto-crud`,
+    repo: '[PR LINK]',
+  },
+  {
+    title: 'Sistem Absensi Pesantren',
+    description:
+      'Replacing paper-based attendance in a pesantren with a digital system — automatic recaps, print-ready reports.',
+    stack: ['Laravel', 'PHP', 'MySQL', 'Tailwind/Blade'],
+    blog: `${BLOG}/absensi-pesantren`,
+    repo: '[REPO URL]',
+  },
+  {
+    title: 'Personal Developer Space',
+    description:
+      'My open-learning workspace: case studies, a tech matrix, and GitHub telemetry that lives on its own.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'MDX'],
+    blog: `${BLOG}/personal-dev-space`,
+    live: 'https://blog-fikkkr.vercel.app',
+    repo: '[REPO URL]',
   },
 ]
 
 // ============ KONTAK ============
-const EMAIL = 'fikri@example.com' // GANTI
+const EMAIL = 'fikrimarhas11@gmail.com' 
 const CV_URL = '/cv.pdf'
 const contacts = [
-  { label: 'Email', value: 'fikrimarhas11@gmail.com', href: `mailto:${EMAIL}` },
-  { label: 'GitHub', value: 'fikkkr', href: 'https://github.com/fikkkr' },
-  { label: 'LinkedIn', value: 'fikri-student', href: 'https://linkedin.com/in/fikri-student-754419448' },
+  { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: 'GitHub', value: 'github.com/fikkkr', href: 'https://github.com/fikkkr' },
+  { label: 'LinkedIn', value: '@fikri-student', href: 'https://linkedin.com/in/fikri-student-754419448' },
   { label: 'Instagram', value: '@fikrrmt', href: 'https://instagram.com/fikrrmt' },
   { label: 'X / Twitter', value: '@wallsmm_', href: 'https://x.com/wallsmm_' },
 ]
@@ -120,7 +125,7 @@ const contacts = [
                 target="_blank"
                 class="underline hover:text-black dark:hover:text-white"
               >
-                blog-fikkkr
+                blog
               </NuxtLink>
             </p>
           </div>
@@ -129,7 +134,7 @@ const contacts = [
     </section>
 
     <!-- ============================================
-         SECTION 2 — TENTANG
+         SECTION 2 — TENTANG (bio + skill only)
     ============================================ -->
     <section
       id="tentang"
@@ -149,7 +154,7 @@ const contacts = [
           <p>
             My way of learning is simple:
             <strong>build, break, understand, rebuild</strong>. I take the thing
-            apart, see why it broke, understand the cause, then build it again
+            apart, see why it broke, understand the cause, then build it again —
             better. That's why my blog has as many failure notes as success
             notes — that's where the learning lives.
           </p>
@@ -219,34 +224,11 @@ const contacts = [
             </div>
           </div>
         </div>
-
-        <!-- Prestasi -->
-        <div class="space-y-6">
-          <h3 class="text-xl font-bold">Prestasi</h3>
-          <ul class="space-y-6 border-l-2 border-neutral-200 dark:border-neutral-800 pl-6">
-            <li v-for="a in achievements" :key="a.title" class="relative">
-              <span
-                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full
-                       bg-black dark:bg-white"
-              ></span>
-              <div class="flex flex-wrap items-baseline gap-x-3">
-                <h4 class="font-semibold">{{ a.title }}</h4>
-                <span class="text-sm text-neutral-500">{{ a.year }}</span>
-              </div>
-              <p class="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-                {{ a.position }}
-              </p>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-                {{ a.description }}
-              </p>
-            </li>
-          </ul>
-        </div>
       </div>
     </section>
 
     <!-- ============================================
-         SECTION 3 — PROYEK
+         SECTION 3 — PROYEK & PRESTASI (merged)
     ============================================ -->
     <section
       id="proyek"
@@ -255,31 +237,45 @@ const contacts = [
     >
       <div class="max-w-5xl mx-auto px-4 py-20 space-y-10">
         <div>
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Proyek</h2>
-          <p class="mt-2 text-neutral-600 dark:text-neutral-400">
-            Hal-hal yang sudah dan sedang saya kerjakan.
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+            Proyek & Prestasi
+          </h2>
+          <p class="mt-2 text-neutral-600 dark:text-neutral-400 max-w-2xl">
+            Hal-hal yang sudah dan sedang saya kerjakan — termasuk kontribusi
+            open source dan kompetisi. Detail lengkap tiap proyek ada di blog.
           </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <NuxtLink
-            v-for="p in projects"
-            :key="p._path"
-            :to="p._path"
-            class="group block rounded-xl border border-neutral-200 dark:border-neutral-800
+          <article
+            v-for="item in items"
+            :key="item.title"
+            class="rounded-xl border border-neutral-200 dark:border-neutral-800
                    bg-white dark:bg-neutral-900 p-6
                    hover:border-neutral-400 dark:hover:border-neutral-600
-                   hover:shadow-lg transition-all"
+                   hover:shadow-lg transition-all flex flex-col"
           >
-            <h3 class="text-lg font-bold group-hover:underline">
-              {{ p.title }}
-            </h3>
-            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3">
-              {{ p.description }}
+            <!-- Achievement badge -->
+            <div
+              v-if="item.achievement"
+              class="inline-flex items-center gap-1.5 self-start
+                     px-2.5 py-1 mb-3 rounded-md text-xs font-medium
+                     bg-amber-100 text-amber-900
+                     dark:bg-amber-900/30 dark:text-amber-200
+                     border border-amber-200 dark:border-amber-800"
+            >
+              {{ item.achievement }}
+            </div>
+
+            <h3 class="text-lg font-bold">{{ item.title }}</h3>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {{ item.description }}
             </p>
+
+            <!-- Tech stack -->
             <div class="mt-4 flex flex-wrap gap-1.5">
               <span
-                v-for="tech in p.stack || []"
+                v-for="tech in item.stack"
                 :key="tech"
                 class="text-xs px-2 py-0.5 rounded
                        bg-neutral-100 dark:bg-neutral-800
@@ -288,21 +284,49 @@ const contacts = [
                 {{ tech }}
               </span>
             </div>
-            <p class="mt-4 text-sm font-medium group-hover:translate-x-1 transition-transform">
-              Lihat case study →
-            </p>
-          </NuxtLink>
-        </div>
 
-        <p
-          v-if="!projects || projects.length === 0"
-          class="text-sm text-neutral-500 italic"
-        >
-          Belum ada proyek di-isi. Tambah file di
-          <code class="px-1 py-0.5 bg-neutral-200 dark:bg-neutral-800 rounded">
-            content/proyek/*.md
-          </code>.
-        </p>
+            <!-- Links — push to bottom -->
+            <div class="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800
+                        flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <NuxtLink
+                v-if="item.blog"
+                :to="item.blog"
+                target="_blank"
+                rel="noopener"
+                class="font-medium hover:underline"
+              >
+                Case study → blog
+              </NuxtLink>
+              <a
+                v-if="item.live && item.live !== '[LIVE URL]'"
+                :href="item.live"
+                target="_blank"
+                rel="noopener"
+                class="text-neutral-500 hover:text-black dark:hover:text-white"
+              >
+                Live
+              </a>
+              <a
+                v-if="item.repo && item.repo !== '[REPO URL]' && item.repo !== '[PR LINK]'"
+                :href="item.repo"
+                target="_blank"
+                rel="noopener"
+                class="text-neutral-500 hover:text-black dark:hover:text-white"
+              >
+                GitHub
+              </a>
+              <a
+                v-else-if="item.repo === '[PR LINK]'"
+                :href="item.repo"
+                target="_blank"
+                rel="noopener"
+                class="text-neutral-500 hover:text-black dark:hover:text-white"
+              >
+                PR
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
