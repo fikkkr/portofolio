@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0b0d;      
+  --color-panel: #111316;    
+  --color-line: #212528;     
+  --color-mist: #e9edef;     
+  --color-fog: #97a1ab;       
+  --color-dim: #6b747d;      
+  --color-accent: #bef264;   
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgb(0 0 0 / 0.85);
+  color: white;
+}
+.dark ::selection {
+  background-color: rgb(255 255 255 / 0.85);
+  color: black;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-mist);
+  -webkit-font-smoothing: antialiased;
+}
